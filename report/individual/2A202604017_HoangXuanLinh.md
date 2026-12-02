@@ -4,7 +4,7 @@
 
 - Họ và tên: Hoàng Xuân Lĩnh
 - MSSV: 2A202604017
-- Link repo và commit code đã chạy: https://github.com/hxlinh/K5-L3B-Track3-Day18-HoangXuanLinh-2A202604017-MemorySystems4Agent — commit: `[điền hash commit nộp bài]`
+- Link repo và commit code đã chạy: https://github.com/hxlinh/K5-L3B-Track3-Day18-HoangXuanLinh-2A202604017-MemorySystems4Agent — commit: `858b18b`
 - Môi trường: Python 3.13.7, Windows 11 (10.0.26200), Git Bash. Phần bắt buộc chạy hoàn toàn offline, không API key; chỉ bonus B3 dùng API (môi trường riêng `.venv-live`).
 
 ```bash
