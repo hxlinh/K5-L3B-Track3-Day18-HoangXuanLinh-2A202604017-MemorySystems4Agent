@@ -1,0 +1,17 @@
+# Day18 Track3 — Bonus experiments (offline, deterministic)
+
+## Bonus B1 — Confidence threshold
+| Agent | Recall | Wrong-fact rate | Prompt tokens | Memory growth (bytes) | User.md cuối |
+|---|---:|---:|---:|---:|---:|
+| Advanced (threshold=0.0) | 0.500 | 0.5 | 888 | 204 | `# User Profile ⏎  ⏎ - name (Tên): Thu Hà ⏎ - location (Nơi ở hiện tại): Đà Lạt ⏎ - profession (Nghề nghiệp hiện tại): data engineer ⏎ - favorite_drink (Đồ uống yêu thích): cà phê đen` |
+| Advanced (threshold=0.7) | 1.000 | 0.0 | 857 | 202 | `# User Profile ⏎  ⏎ - name (Tên): Thu Hà ⏎ - location (Nơi ở hiện tại): Đà Lạt ⏎ - profession (Nghề nghiệp hiện tại): data engineer ⏎ - favorite_drink (Đồ uống yêu thích): trà gừng` |
+| Advanced (threshold=0.95) | 0.250 | 0.0 | 478 | 39 | `# User Profile ⏎  ⏎ - name (Tên): Thu Hà` |
+
+## Bonus B2 — Memory decay (Standard suite)
+| Agent | Recall | Quality | Prompt tokens | Fact active/lưu (cuối) | Fact đã mờ (cuối) |
+|---|---:|---:|---:|---:|---:|
+| Advanced (half-life tắt) | 1.000 | 5.00 | 24992 | 8/8 | — |
+| Advanced (half-life 30 lượt) | 0.821 | 4.14 | 23154 | 5/8 | favorite_drink, favorite_food, pet |
+| Advanced (half-life 10 lượt) | 0.786 | 3.96 | 20442 | 5/8 | favorite_drink, favorite_food, pet |
+| Advanced (half-life 5 lượt) | 0.464 | 2.48 | 18572 | 3/8 | favorite_drink, favorite_food, location, pet, profession |
+

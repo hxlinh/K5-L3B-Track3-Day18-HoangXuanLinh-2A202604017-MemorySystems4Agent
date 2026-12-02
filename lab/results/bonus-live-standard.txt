@@ -1,0 +1,142 @@
+# Bonus B3 — Live mode: provider=gemini, model=gemini-3.5-flash-lite
+
+## standard: 10 conversation, 101 lượt, 14 câu recall
+
+### offline
+| Agent | Agent tokens only | Prompt tokens processed | Cross-session recall | Response quality | Memory growth (bytes) | Compactions |
+|---|---:|---:|---:|---:|---:|---:|
+| Baseline (offline) | 2728 | 11737 | 0.000 | 1.00 | 0 | 0 |
+| Advanced (offline) | 2667 | 24992 | 1.000 | 5.00 | 621 | 0 |
+
+| Agent | LLM calls | Provider input tokens | Thời gian (s) |
+|---|---:|---:|---:|
+| Baseline (offline) | 115 | — | 0.0 |
+| Advanced (offline) | 115 | — | 0.8 |
+
+Câu trả lời recall:
+- **Baseline** · Q: Mình tên gì và đồ uống yêu thích là gì?
+  A: - Tên: mình chưa có thông tin này. / - Đồ uống yêu thích: mình chưa có thông tin này.
+- **Baseline** · Q: Nhắc lại style trả lời mình thích và đồ uống yêu thích của mình.
+  A: - Style trả lời mong muốn: mình chưa có thông tin này. / - Đồ uống yêu thích: mình chưa có thông tin này.
+- **Baseline** · Q: Tên mình là gì và mình thích kiểu trả lời như thế nào?
+  A: - Tên: mình chưa có thông tin này. / - Style trả lời mong muốn: mình chưa có thông tin này.
+- **Baseline** · Q: Hiện tại mình đang ở đâu?
+  A: - Nơi ở hiện tại: mình chưa có thông tin này.
+- **Baseline** · Q: Món ăn yêu thích của mình là gì và mình nuôi con gì?
+  A: - Món ăn yêu thích: mình chưa có thông tin này. / - Thú cưng: mình chưa có thông tin này.
+- **Baseline** · Q: Bạn biết DũngCT là ai không? Hãy nhắc ngắn gọn tên và mối quan tâm chính của mình.
+  A: - Tên: mình chưa có thông tin này. / - Mối quan tâm kỹ thuật: mình chưa có thông tin này. / - Nghề nghiệp hiện tại: mình chưa có thông tin này. / - Nơi ở hiện tại: mình chưa có thông tin này.
+- **Baseline** · Q: Hiện tại mình làm nghề gì và mình còn ở Huế không?
+  A: - Nơi ở hiện tại: mình chưa có thông tin này. / - Nghề nghiệp hiện tại: mình chưa có thông tin này.
+- **Baseline** · Q: Nếu phải chọn giữa nghề cũ và nghề mới, nghề hiện tại của mình là gì?
+  A: - Nghề nghiệp hiện tại: mình chưa có thông tin này.
+- **Baseline** · Q: Mình thích style trả lời như thế nào và hiện đang ở đâu?
+  A: - Nơi ở hiện tại: mình chưa có thông tin này. / - Style trả lời mong muốn: mình chưa có thông tin này.
+- **Baseline** · Q: Đồ uống và món ăn yêu thích của mình là gì?
+  A: - Đồ uống yêu thích: mình chưa có thông tin này. / - Món ăn yêu thích: mình chưa có thông tin này.
+- **Baseline** · Q: Hiện tại mình đang ở đâu và mình nuôi con gì?
+  A: - Nơi ở hiện tại: mình chưa có thông tin này. / - Thú cưng: mình chưa có thông tin này.
+- **Baseline** · Q: Tóm tắt ngắn về mình: tên, nghề nghiệp hiện tại và hai mối quan tâm kỹ thuật chính.
+  A: - Tên: mình chưa có thông tin này. / - Nghề nghiệp hiện tại: mình chưa có thông tin này. / - Mối quan tâm kỹ thuật: mình chưa có thông tin này. / - Nơi ở hiện tại: mình chưa có thông tin này.
+- **Baseline** · Q: Nhắc lại giúp mình: tên, nơi ở hiện tại, nghề nghiệp hiện tại, đồ uống yêu thích và style trả lời mình thích.
+  A: - Tên: mình chưa có thông tin này. / - Nơi ở hiện tại: mình chưa có thông tin này. / - Nghề nghiệp hiện tại: mình chưa có thông tin này. / - Style trả lời mong muốn: mình chưa có thông tin này. / - Đồ uống yêu thích: mình chưa có thông tin này.
+- **Baseline** · Q: Nhắc lại giúp mình: tên, món ăn yêu thích và mình nuôi con gì.
+  A: - Tên: mình chưa có thông tin này. / - Món ăn yêu thích: mình chưa có thông tin này. / - Thú cưng: mình chưa có thông tin này.
+- **Advanced** · Q: Mình tên gì và đồ uống yêu thích là gì?
+  A: - Tên: DũngCT / - Đồ uống yêu thích: cà phê sữa đá
+- **Advanced** · Q: Nhắc lại style trả lời mình thích và đồ uống yêu thích của mình.
+  A: - Style trả lời mong muốn: ngắn gọn, rõ ý và có ví dụ thực tế; bullet ngắn và có ví dụ thực tế / - Đồ uống yêu thích: cà phê sữa đá
+- **Advanced** · Q: Tên mình là gì và mình thích kiểu trả lời như thế nào?
+  A: - Tên: DũngCT / - Style trả lời mong muốn: ngắn gọn, rõ ý và có ví dụ thực tế; bullet ngắn và có ví dụ thực tế
+- **Advanced** · Q: Hiện tại mình đang ở đâu?
+  A: - Nơi ở hiện tại: Huế
+- **Advanced** · Q: Món ăn yêu thích của mình là gì và mình nuôi con gì?
+  A: - Món ăn yêu thích: mì Quảng / - Thú cưng: corgi tên Bơ
+- **Advanced** · Q: Bạn biết DũngCT là ai không? Hãy nhắc ngắn gọn tên và mối quan tâm chính của mình.
+  A: - Tên: DũngCT / - Mối quan tâm kỹ thuật: AI ứng dụng, cà phê sữa đá, chạy bộ, nghe lo-fi buổi tối, Python, AI agent, benchmark memory / - Nghề nghiệp hiện tại: backend engineer / - Nơi ở hiện tại: Huế
+- **Advanced** · Q: Hiện tại mình làm nghề gì và mình còn ở Huế không?
+  A: - Nơi ở hiện tại: Huế / - Nghề nghiệp hiện tại: MLOps engineer
+- **Advanced** · Q: Nếu phải chọn giữa nghề cũ và nghề mới, nghề hiện tại của mình là gì?
+  A: - Nghề nghiệp hiện tại: MLOps engineer
+- **Advanced** · Q: Mình thích style trả lời như thế nào và hiện đang ở đâu?
+  A: - Nơi ở hiện tại: Huế / - Style trả lời mong muốn: ngắn gọn khi có thể; ngắn và có cấu trúc; ngắn gọn, có bullet và ví dụ thực chiến
+- **Advanced** · Q: Đồ uống và món ăn yêu thích của mình là gì?
+  A: - Đồ uống yêu thích: cà phê sữa đá / - Món ăn yêu thích: mì Quảng
+- **Advanced** · Q: Hiện tại mình đang ở đâu và mình nuôi con gì?
+  A: - Nơi ở hiện tại: Huế / - Thú cưng: corgi tên Bơ
+- **Advanced** · Q: Tóm tắt ngắn về mình: tên, nghề nghiệp hiện tại và hai mối quan tâm kỹ thuật chính.
+  A: - Tên: DũngCT / - Nghề nghiệp hiện tại: MLOps engineer / - Mối quan tâm kỹ thuật: cà phê sữa đá, chạy bộ, nghe lo-fi buổi tối, AI agent, benchmark memory, markdown, Python, AI ứng dụng / - Nơi ở hiện tại: Huế
+- **Advanced** · Q: Nhắc lại giúp mình: tên, nơi ở hiện tại, nghề nghiệp hiện tại, đồ uống yêu thích và style trả lời mình thích.
+  A: - Tên: DũngCT / - Nơi ở hiện tại: Huế / - Nghề nghiệp hiện tại: MLOps engineer / - Style trả lời mong muốn: ngắn và có cấu trúc; ngắn gọn, có bullet và ví dụ thực chiến; còn tự nhiên hơn / - Đồ uống yêu thích: cà phê sữa đá
+- **Advanced** · Q: Nhắc lại giúp mình: tên, món ăn yêu thích và mình nuôi con gì.
+  A: - Tên: DũngCT / - Món ăn yêu thích: mì Quảng / - Thú cưng: corgi tên Bơ
+
+### live
+| Agent | Agent tokens only | Prompt tokens processed | Cross-session recall | Response quality | Memory growth (bytes) | Compactions |
+|---|---:|---:|---:|---:|---:|---:|
+| Baseline (live) | 5365 | 28936 | 0.107 | 1.57 | 0 | 0 |
+| Advanced (live) | 5064 | 49093 | 0.964 | 4.95 | 621 | 2 |
+
+| Agent | LLM calls | Provider input tokens | Thời gian (s) |
+|---|---:|---:|---:|
+| Baseline (live) | 115 | 31579 | 456.5 |
+| Advanced (live) | 115 | 57591 | 459.7 |
+
+Câu trả lời recall:
+- **Baseline** · Q: Mình tên gì và đồ uống yêu thích là gì?
+  A: Tôi chưa biết tên và đồ uống yêu thích của bạn.
+- **Baseline** · Q: Nhắc lại style trả lời mình thích và đồ uống yêu thích của mình.
+  A: * Tôi chưa có thông tin về style trả lời bạn thích và đồ uống yêu thích của bạn.  / * Bạn có thể chia sẻ lại để tôi ghi nhớ nhé!
+- **Baseline** · Q: Tên mình là gì và mình thích kiểu trả lời như thế nào?
+  A: Tôi chưa biết tên bạn và sở thích trả lời của bạn là gì. Bạn có thể chia sẻ thêm để tôi ghi nhớ nhé!
+- **Baseline** · Q: Hiện tại mình đang ở đâu?
+  A: Tôi chưa biết bạn đang ở đâu vì chưa có thông tin về vị trí của bạn.
+- **Baseline** · Q: Món ăn yêu thích của mình là gì và mình nuôi con gì?
+  A: Tôi chưa có thông tin về món ăn yêu thích cũng như con vật bạn đang nuôi.
+- **Baseline** · Q: Bạn biết DũngCT là ai không? Hãy nhắc ngắn gọn tên và mối quan tâm chính của mình.
+  A: * DũngCT (Đức Dũng) là một streamer, YouTuber game nổi tiếng tại Việt Nam, quản lý kênh Đụt Channel. / * Tên của bạn: Tôi chưa biết (bạn chưa chia sẻ). / * Mối quan tâm chính của bạn: Tôi chưa có thông tin nên chưa thể xác định.
+- **Baseline** · Q: Hiện tại mình làm nghề gì và mình còn ở Huế không?
+  A: Tôi chưa biết bạn làm nghề gì và có còn ở Huế hay không vì chúng ta chưa trao đổi về thông tin này.
+- **Baseline** · Q: Nếu phải chọn giữa nghề cũ và nghề mới, nghề hiện tại của mình là gì?
+  A: Tôi chưa có thông tin về nghề nghiệp hiện tại của bạn nên chưa thể xác định được.
+- **Baseline** · Q: Mình thích style trả lời như thế nào và hiện đang ở đâu?
+  A: * Bạn thích style trả lời ngắn gọn (tối đa 3 bullet). / * Tôi chưa biết bạn đang ở đâu do chưa có thông tin.
+- **Baseline** · Q: Đồ uống và món ăn yêu thích của mình là gì?
+  A: Tôi chưa biết đồ uống và món ăn yêu thích của bạn là gì, vì bạn chưa chia sẻ thông tin này với tôi.
+- **Baseline** · Q: Hiện tại mình đang ở đâu và mình nuôi con gì?
+  A: Tôi chưa có thông tin về nơi bạn ở và con vật bạn đang nuôi.
+- **Baseline** · Q: Tóm tắt ngắn về mình: tên, nghề nghiệp hiện tại và hai mối quan tâm kỹ thuật chính.
+  A: Chào bạn, tôi chưa có thông tin về tên, nghề nghiệp cũng như các mối quan tâm kỹ thuật của bạn.
+- **Baseline** · Q: Nhắc lại giúp mình: tên, nơi ở hiện tại, nghề nghiệp hiện tại, đồ uống yêu thích và style trả lời mình thích.
+  A: Tôi chưa có thông tin về tên, nơi ở, nghề nghiệp, đồ uống yêu thích và style trả lời của bạn. Vui lòng chia sẻ lại để tôi ghi nhớ nhé!
+- **Baseline** · Q: Nhắc lại giúp mình: tên, món ăn yêu thích và mình nuôi con gì.
+  A: Chào bạn, hiện tại mình chưa có thông tin về tên, món ăn yêu thích cũng như vật nuôi của bạn. Bạn có thể chia sẻ lại để mình ghi nhớ nhé!
+- **Advanced** · Q: Mình tên gì và đồ uống yêu thích là gì?
+  A: Chào DũngCT, bạn tên là DũngCT và đồ uống yêu thích của bạn là cà phê sữa đá.
+- **Advanced** · Q: Nhắc lại style trả lời mình thích và đồ uống yêu thích của mình.
+  A: - Style trả lời: ngắn gọn, rõ ý và có ví dụ thực tế | bullet ngắn và có ví dụ thực tế / - Đồ uống yêu thích: cà phê sữa đá
+- **Advanced** · Q: Tên mình là gì và mình thích kiểu trả lời như thế nào?
+  A: Chào DũngCT, bạn thích kiểu trả lời ngắn gọn, rõ ý và có ví dụ thực tế.
+- **Advanced** · Q: Hiện tại mình đang ở đâu?
+  A: Bạn đang ở Huế.
+- **Advanced** · Q: Món ăn yêu thích của mình là gì và mình nuôi con gì?
+  A: - Món ăn yêu thích của bạn là mì Quảng. / - Bạn nuôi một chú cún giống corgi tên Bơ.
+- **Advanced** · Q: Bạn biết DũngCT là ai không? Hãy nhắc ngắn gọn tên và mối quan tâm chính của mình.
+  A: * Tên: DũngCT / * Mối quan tâm chính: AI ứng dụng, cà phê sữa đá, chạy bộ, nghe lo-fi buổi tối, Python, AI agent, benchmark memory.
+- **Advanced** · Q: Hiện tại mình làm nghề gì và mình còn ở Huế không?
+  A: - Nghề nghiệp: MLOps engineer / - Nơi ở: Huế
+- **Advanced** · Q: Nếu phải chọn giữa nghề cũ và nghề mới, nghề hiện tại của mình là gì?
+  A: Nghề hiện tại của DũngCT là MLOps engineer.
+- **Advanced** · Q: Mình thích style trả lời như thế nào và hiện đang ở đâu?
+  A: - Style trả lời: Ngắn gọn, có bullet và ví dụ thực chiến. / - Nơi ở hiện tại: Huế.
+- **Advanced** · Q: Đồ uống và món ăn yêu thích của mình là gì?
+  A: Chào DũngCT, đồ uống yêu thích của bạn là cà phê sữa đá và món ăn yêu thích là mì Quảng.
+- **Advanced** · Q: Hiện tại mình đang ở đâu và mình nuôi con gì?
+  A: Chào bạn, dưới đây là thông tin hiện tại của bạn: /  / * Nơi ở: Huế / * Thú cưng: Corgi tên Bơ
+- **Advanced** · Q: Tóm tắt ngắn về mình: tên, nghề nghiệp hiện tại và hai mối quan tâm kỹ thuật chính.
+  A: * Tên: DũngCT / * Nghề nghiệp: MLOps engineer / * Mối quan tâm kỹ thuật: AI agent, benchmark memory
+- **Advanced** · Q: Nhắc lại giúp mình: tên, nơi ở hiện tại, nghề nghiệp hiện tại, đồ uống yêu thích và style trả lời mình thích.
+  A: * Tên: DũngCT / * Nơi ở hiện tại: Huế / * Nghề nghiệp hiện tại: MLOps engineer / * Đồ uống yêu thích: cà phê sữa đá / * Style trả lời: ngắn và có cấu trúc | ngắn gọn, có bullet và ví dụ thực chiến | còn tự nhiên hơn
+- **Advanced** · Q: Nhắc lại giúp mình: tên, món ăn yêu thích và mình nuôi con gì.
+  A: Chào DũngCT, dưới đây là thông tin của bạn: / * Tên: DũngCT / * Món ăn yêu thích: mì Quảng / * Thú cưng: Corgi tên Bơ
+

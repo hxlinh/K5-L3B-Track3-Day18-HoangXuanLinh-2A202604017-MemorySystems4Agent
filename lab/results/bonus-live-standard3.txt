@@ -1,0 +1,62 @@
+# Bonus B3 — Live mode: provider=gemini, model=gemini-3.5-flash-lite
+
+## standard: 3 conversation, 30 lượt, 4 câu recall
+
+### offline
+| Agent | Agent tokens only | Prompt tokens processed | Cross-session recall | Response quality | Memory growth (bytes) | Compactions |
+|---|---:|---:|---:|---:|---:|---:|
+| Baseline (offline) | 736 | 3292 | 0.000 | 1.00 | 0 | 0 |
+| Advanced (offline) | 724 | 6118 | 1.000 | 5.00 | 508 | 0 |
+
+| Agent | LLM calls | Provider input tokens | Thời gian (s) |
+|---|---:|---:|---:|
+| Baseline (offline) | 34 | — | 0.0 |
+| Advanced (offline) | 34 | — | 0.4 |
+
+Câu trả lời recall:
+- **Baseline** · Q: Mình tên gì và đồ uống yêu thích là gì?
+  A: - Tên: mình chưa có thông tin này. / - Đồ uống yêu thích: mình chưa có thông tin này.
+- **Baseline** · Q: Nhắc lại style trả lời mình thích và đồ uống yêu thích của mình.
+  A: - Style trả lời mong muốn: mình chưa có thông tin này. / - Đồ uống yêu thích: mình chưa có thông tin này.
+- **Baseline** · Q: Tên mình là gì và mình thích kiểu trả lời như thế nào?
+  A: - Tên: mình chưa có thông tin này. / - Style trả lời mong muốn: mình chưa có thông tin này.
+- **Baseline** · Q: Hiện tại mình đang ở đâu?
+  A: - Nơi ở hiện tại: mình chưa có thông tin này.
+- **Advanced** · Q: Mình tên gì và đồ uống yêu thích là gì?
+  A: - Tên: DũngCT / - Đồ uống yêu thích: cà phê sữa đá
+- **Advanced** · Q: Nhắc lại style trả lời mình thích và đồ uống yêu thích của mình.
+  A: - Style trả lời mong muốn: ngắn gọn, rõ ý và có ví dụ thực tế; bullet ngắn và có ví dụ thực tế / - Đồ uống yêu thích: cà phê sữa đá
+- **Advanced** · Q: Tên mình là gì và mình thích kiểu trả lời như thế nào?
+  A: - Tên: DũngCT / - Style trả lời mong muốn: ngắn gọn, rõ ý và có ví dụ thực tế; bullet ngắn và có ví dụ thực tế
+- **Advanced** · Q: Hiện tại mình đang ở đâu?
+  A: - Nơi ở hiện tại: Huế
+
+### live
+| Agent | Agent tokens only | Prompt tokens processed | Cross-session recall | Response quality | Memory growth (bytes) | Compactions |
+|---|---:|---:|---:|---:|---:|---:|
+| Baseline (live) | 1368 | 7362 | 0.000 | 1.50 | 0 | 0 |
+| Advanced (live) | 1020 | 11626 | 1.000 | 5.00 | 508 | 0 |
+
+| Agent | LLM calls | Provider input tokens | Thời gian (s) |
+|---|---:|---:|---:|
+| Baseline (live) | 34 | 8085 | 134.4 |
+| Advanced (live) | 34 | 13783 | 135.1 |
+
+Câu trả lời recall:
+- **Baseline** · Q: Mình tên gì và đồ uống yêu thích là gì?
+  A: Mình chưa biết tên và đồ uống yêu thích của bạn.
+- **Baseline** · Q: Nhắc lại style trả lời mình thích và đồ uống yêu thích của mình.
+  A: Tôi chưa có thông tin về style trả lời bạn thích và đồ uống yêu thích của bạn.
+- **Baseline** · Q: Tên mình là gì và mình thích kiểu trả lời như thế nào?
+  A: Tôi chưa biết tên bạn và sở thích trả lời của bạn là gì. Bạn có thể cho tôi biết nhé!
+- **Baseline** · Q: Hiện tại mình đang ở đâu?
+  A: Tôi chưa có thông tin về vị trí hiện tại của bạn.
+- **Advanced** · Q: Mình tên gì và đồ uống yêu thích là gì?
+  A: Chào DũngCT, tên của bạn là DũngCT và đồ uống yêu thích của bạn là cà phê sữa đá.
+- **Advanced** · Q: Nhắc lại style trả lời mình thích và đồ uống yêu thích của mình.
+  A: - Style trả lời: ngắn gọn, rõ ý và có ví dụ thực tế | bullet ngắn và có ví dụ thực tế (VD: Trả lời theo các ý chính kèm ví dụ code nhỏ). / - Đồ uống yêu thích: cà phê sữa đá (VD: Ly cà phê sữa đá buổi sáng giúp tăng tập trung viết code).
+- **Advanced** · Q: Tên mình là gì và mình thích kiểu trả lời như thế nào?
+  A: Chào DũngCT, bạn thích kiểu trả lời ngắn gọn, rõ ý và có ví dụ thực tế.
+- **Advanced** · Q: Hiện tại mình đang ở đâu?
+  A: Bạn đang ở Huế.
+

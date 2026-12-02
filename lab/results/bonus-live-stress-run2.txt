@@ -1,0 +1,54 @@
+# Bonus B3 — Live mode: provider=gemini, model=gemini-3.5-flash-lite
+
+## stress: 1 conversation, 16 lượt, 3 câu recall
+
+### offline
+| Agent | Agent tokens only | Prompt tokens processed | Cross-session recall | Response quality | Memory growth (bytes) | Compactions |
+|---|---:|---:|---:|---:|---:|---:|
+| Baseline (offline) | 2808 | 22632 | 0.000 | 1.00 | 0 | 0 |
+| Advanced (offline) | 2859 | 9375 | 1.000 | 5.00 | 499 | 13 |
+
+| Agent | LLM calls | Provider input tokens | Thời gian (s) |
+|---|---:|---:|---:|
+| Baseline (offline) | 19 | — | 0.0 |
+| Advanced (offline) | 19 | — | 0.2 |
+
+Câu trả lời recall:
+- **Baseline** · Q: Sang thread mới rồi, nhắc lại giúp mình tên, nghề nghiệp hiện tại, nơi ở hiện tại và style trả lời mình thích.
+  A: - Tên: mình chưa có thông tin này. / - Nơi ở hiện tại: mình chưa có thông tin này. / - Nghề nghiệp hiện tại: mình chưa có thông tin này. / - Style trả lời mong muốn: mình chưa có thông tin này.
+- **Baseline** · Q: Nếu ai đó nhắc Huế, Hà Nội hay product manager, đâu mới là nghề nghiệp và nơi ở hiện tại của mình?
+  A: - Nơi ở hiện tại: mình chưa có thông tin này. / - Nghề nghiệp hiện tại: mình chưa có thông tin này.
+- **Baseline** · Q: Nhắc lại giúp mình tên và style trả lời mình thích trong stress test này.
+  A: - Tên: mình chưa có thông tin này. / - Style trả lời mong muốn: mình chưa có thông tin này.
+- **Advanced** · Q: Sang thread mới rồi, nhắc lại giúp mình tên, nghề nghiệp hiện tại, nơi ở hiện tại và style trả lời mình thích.
+  A: - Tên: DũngCT Stress / - Nơi ở hiện tại: Đà Nẵng / - Nghề nghiệp hiện tại: MLOps engineer / - Style trả lời mong muốn: gọn, có cấu trúc, và bám trade-off; 3 bullet ngắn, có ví dụ thực chiến, và ưu tiên so sánh trade-off; 3 bullet ngắn, có ví dụ thực chiến, nhấn trade-off giữa recall và token cost
+- **Advanced** · Q: Nếu ai đó nhắc Huế, Hà Nội hay product manager, đâu mới là nghề nghiệp và nơi ở hiện tại của mình?
+  A: - Nơi ở hiện tại: Đà Nẵng / - Nghề nghiệp hiện tại: MLOps engineer
+- **Advanced** · Q: Nhắc lại giúp mình tên và style trả lời mình thích trong stress test này.
+  A: - Tên: DũngCT Stress / - Style trả lời mong muốn: gọn, có cấu trúc, và bám trade-off; 3 bullet ngắn, có ví dụ thực chiến, và ưu tiên so sánh trade-off; 3 bullet ngắn, có ví dụ thực chiến, nhấn trade-off giữa recall và token cost
+
+### live
+| Agent | Agent tokens only | Prompt tokens processed | Cross-session recall | Response quality | Memory growth (bytes) | Compactions |
+|---|---:|---:|---:|---:|---:|---:|
+| Baseline (live) | 3941 | 32689 | 0.000 | 1.00 | 0 | 0 |
+| Advanced (live) | 3303 | 13126 | 0.667 | 4.25 | 499 | 19 |
+
+| Agent | LLM calls | Provider input tokens | Thời gian (s) |
+|---|---:|---:|---:|
+| Baseline (live) | 19 | 34906 | 79.0 |
+| Advanced (live) | 19 | 15008 | 75.8 |
+
+Câu trả lời recall:
+- **Baseline** · Q: Sang thread mới rồi, nhắc lại giúp mình tên, nghề nghiệp hiện tại, nơi ở hiện tại và style trả lời mình thích.
+  A: Vì đây là một thread mới và chúng ta chưa từng trò chuyện trước đó, tôi chưa có thông tin về tên, nghề nghiệp, nơi ở cũng như style trả lời bạn thích.  /  / Bạn có thể chia sẻ lại để tôi ghi nhớ và hỗ trợ bạn tốt hơn nhé!
+- **Baseline** · Q: Nếu ai đó nhắc Huế, Hà Nội hay product manager, đâu mới là nghề nghiệp và nơi ở hiện tại của mình?
+  A: Tôi chưa có thông tin về nghề nghiệp và nơi ở hiện tại của bạn.
+- **Baseline** · Q: Nhắc lại giúp mình tên và style trả lời mình thích trong stress test này.
+  A: Tôi chưa có thông tin về tên và style trả lời bạn thích trong stress test này. Bạn có thể chia sẻ lại để tôi ghi nhớ nhé!
+- **Advanced** · Q: Sang thread mới rồi, nhắc lại giúp mình tên, nghề nghiệp hiện tại, nơi ở hiện tại và style trả lời mình thích.
+  A: Chào DũngCT Stress, tôi xin xác nhận lại thông tin của bạn: /  / * Tên: DũngCT Stress / * Nghề nghiệp hiện tại: MLOps engineer / * Nơi ở hiện tại: Đà Nẵng
+- **Advanced** · Q: Nếu ai đó nhắc Huế, Hà Nội hay product manager, đâu mới là nghề nghiệp và nơi ở hiện tại của mình?
+  A: * Nghề nghiệp hiện tại của bạn là MLOps engineer. / * Nơi ở hiện tại của bạn là Đà Nẵng. / * Huế, Hà Nội hay Product Manager không liên quan đến thông tin hiện tại của bạn.
+- **Advanced** · Q: Nhắc lại giúp mình tên và style trả lời mình thích trong stress test này.
+  A: Chào DũngCT Stress, đây là thông tin về bạn và style trả lời trong stress test: /  / * Tên: DũngCT Stress / * Style: Gọn, có cấu trúc, bám trade-off (nhấn mạnh trade-off giữa recall và token cost, kèm ví dụ thực chiến).
+
